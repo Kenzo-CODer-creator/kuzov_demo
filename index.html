@@ -1,0 +1,285 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060606">
+  <title>KARKAS — Кузовной ремонт после ДТП</title>
+  <meta name="description" content="Восстановление геометрии, ремонт и окраска кузова. Выберите повреждённые детали и получите предварительную смету.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/media/hero.webp" as="image">
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="components/workshop.css">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="components/surfaces.js"></script>
+  <script defer src="components/estimate.js"></script>
+  <script defer src="components/cloud.js"></script>
+  <script defer src="components/particles.js"></script>
+  <script defer src="components/sequence.js"></script>
+  <script defer src="components/assembly.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="experience.js"></script>
+  <script defer src="workbench.js"></script>
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="components/optics.css">
+  <link rel="stylesheet" href="workbench.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 52 34"><path fill="currentColor" d="M8 1h11L11 33H0zM34 1h16L29 17l13 16H28L15 17z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 3l3 1.8L12 3l4 1.8L19 3v18l-3-1.8-4 1.8-4-1.8L5 21zM9 10h6m-6 4h4"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 11Q1 10 3 9L21 2Q23 1 22 5L19 20Q18 22 16 21L10 16Q9 15 11 13L18 6 8 13Q7 14 5 13Z"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="M3 21l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16zM14 6l4 4M4 16l4 4"/></symbol>
+    <symbol id="return" viewBox="0 0 24 24"><path d="M8 5L3 10l5 5m-4-5h11a6 6 0 0 1 0 12h-2"/></symbol>
+    <symbol id="bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V3h6v4M6 7l1 14h10l1-14M10 11v6m4-6v6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></symbol>
+  </svg>
+  <a class="skip" href="#estimate">К расчёту стоимости</a>
+  <div id="reading" aria-hidden="true"><i></i></div>
+  <header id="header">
+    <div class="wrap head">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span data-brand>KARKAS</span></a>
+      <nav id="nav" aria-label="Основная навигация">
+        <i id="glide"></i>
+        <a href="#services">Услуги</a>
+        <a href="#process">Этапы ремонта</a>
+        <a href="#compare">До и после</a>
+        <a href="#booking">Запись</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="head-actions">
+        <button id="pen" class="tool" aria-pressed="false" aria-label="Рисовать на странице" title="Рисовать на странице"><svg class="ic"><use href="#pencil"/></svg></button>
+        <button id="sound" class="tool" aria-pressed="false" aria-label="Звуки интерфейса" title="Включить звуки"><svg class="ic"><use href="#wave"/></svg></button>
+        <button id="festive" class="tool" aria-pressed="false" aria-label="Гирлянда 2027" title="Гирлянда 2027"><svg class="ic"><use href="#spark"/></svg></button>
+        <a class="summary-link" aria-label="Моя смета" href="#estimate"><svg class="ic"><use href="#receipt"/></svg><span class="my-total">Моя смета</span><span id="count" hidden></span></a>
+        <button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
+      </div>
+    </div>
+    <div id="garland" hidden></div>
+  </header>
+  <div id="sketch" hidden>
+    <div class="drawing" aria-hidden="true"></div>
+    <div class="palette" role="toolbar" aria-label="Инструменты рисования">
+      <button data-tool="pen" aria-label="Карандаш" title="Карандаш" aria-pressed="true"><svg class="ic"><use href="#pencil"/></svg></button>
+      <button data-tool="arrow" aria-label="Стрелка" title="Стрелка" aria-pressed="false"><svg class="ic"><use href="#diagonal"/></svg></button>
+      <button id="ink" aria-label="Сменить цвет" title="Сменить цвет"><i></i></button>
+      <button id="undo" aria-label="Отменить штрих" title="Отменить штрих"><svg class="ic"><use href="#return"/></svg></button>
+      <button id="erase" aria-label="Очистить рисунок" title="Очистить рисунок"><svg class="ic"><use href="#bin"/></svg></button>
+      <button id="finish" aria-label="Закончить рисование" title="Готово">Готово</button>
+    </div>
+  </div>
+  <main>
+    <section class="hero" id="top" aria-label="Кузовная студия">
+      <div class="studio" data-slide="0">
+        <div class="shot">
+          <img class="shot-image current" src="assets/media/hero.webp" fetchpriority="high" alt="Красная Ferrari LaFerrari после восстановления">
+          <img class="shot-image aligned" src="assets/media/01-impact.webp" alt="Повреждения передней части Ferrari" aria-hidden="true">
+          <img class="shot-image" src="assets/media/doors.webp" alt="Восстановленная Ferrari с поднятыми дверями" aria-hidden="true">
+          <div class="shine"></div>
+          <div id="matrix" class="aligned" aria-hidden="true"><div class="scan-window"><canvas width="1280" height="720"></canvas></div></div>
+          <div id="spots">
+            <button class="hot" data-part="hood" aria-label="Капот. Показать стоимость" aria-expanded="false"><svg class="ic"><use href="#plus"/></svg></button>
+            <button class="hot" data-part="doorL" aria-label="Дверь. Показать стоимость" aria-expanded="false"><svg class="ic"><use href="#plus"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-inside">
+        <div class="intro">
+          <div class="kicker"><i class="stripes"></i><span>Кузовная студия<span data-city></span></span></div>
+          <h1><em>Кузовной</em> <br><em>ремонт</em><br><span><em>после ДТП</em></span></h1>
+          <p>Восстановим геометрию кузова, подберём<br class="desk"> цвет и&nbsp;покрасим детали в&nbsp;тон.</p>
+          <div class="actions">
+            <k-glass bright><a href="#estimate">Рассчитать стоимость <svg class="ic"><use href="#diagonal"/></svg></a></k-glass>
+            <k-glass class="liquid"><a href="#process">Этапы ремонта <svg class="ic"><use href="#arrow"/></svg></a></k-glass>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <div class="quick">
+          <a class="down" href="#services" aria-label="К услугам"><svg class="ic"><use href="#arrow"/></svg></a>
+          <a data-telegram target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#plane"/></svg>Запись в Telegram</a>
+          <a data-call><svg class="ic"><use href="#phone"/></svg>Позвонить</a>
+        </div>
+        <div class="gallery-controls" role="group" aria-label="Ракурсы Ferrari">
+          <div class="photo-meta" aria-live="polite"><b>Ferrari LaFerrari</b><span id="caption">После ремонта</span></div>
+          <button class="circle prev" aria-label="Предыдущий кадр"><svg class="ic"><use href="#arrow"/></svg></button>
+          <div class="gallery-index"><span id="index">01</span><i></i>03</div>
+          <button class="circle next" aria-label="Следующий кадр"><svg class="ic"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <aside class="tip" hidden>
+        <button class="x" aria-label="Закрыть подсказку"><svg class="ic"><use href="#close"/></svg></button>
+        <b></b><p></p><button class="tipcalc">К расчёту <svg class="ic"><use href="#diagonal"/></svg></button>
+      </aside>
+    </section>
+    <section id="services" class="wrap section">
+      <div class="statement">
+        <div class="eyebrow"><i></i>Подход</div>
+        <p id="reveal">Ровный зазор между крылом и&nbsp;дверью начинается с&nbsp;точного замера кузова. А&nbsp;попадание в&nbsp;цвет проверяем на&nbsp;солнце и&nbsp;в&nbsp;тени.</p>
+      </div>
+      <div id="advisor">
+        <div class="guide-figure"><k-particles part="agent"></k-particles><span class="agent-state">Осмотр</span></div>
+        <div class="advice">
+          <div class="eyebrow"><i></i>Подбор работ</div>
+          <h2>Что случилось?</h2>
+          <div id="symptoms" role="group" aria-label="Вид повреждения"></div>
+          <div class="verdict" aria-live="polite"><h3></h3><p></p></div>
+          <k-glass bright><button id="recommend">Посмотреть услугу <svg class="ic"><use href="#arrow"/></svg></button></k-glass>
+        </div>
+      </div>
+      <div class="section-top"><h2>Услуги</h2><p>Выберите вид работ, чтобы посмотреть<br class="desk"> состав и&nbsp;примерную стоимость.</p></div>
+      <div class="service-grid" id="packages"></div>
+    </section>
+    <section id="precision" class="paper section">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>01 &nbsp; / &nbsp; Диагностика</div>
+        <div class="section-top"><h2>Куда пришёлся удар?</h2><p>Снимаем обшивку и&nbsp;сверяем положение креплений с&nbsp;картой кузова. На&nbsp;стапеле видно даже скрытое смещение.</p></div>
+        <k-scroll-frame class="exhibit"><figure>
+          <img src="assets/media/bench.webp" loading="lazy" alt="Лазерный замер передней части Ferrari на стапеле">
+          <figcaption><span>Лазерный замер</span><span>Передняя ось &nbsp; / &nbsp; 01</span></figcaption>
+        </figure></k-scroll-frame>
+        <div class="inspection">
+          <div><h3>Под обшивкой</h3><p>Проведите лупой по кузову, чтобы увидеть усилитель бампера, подвеску и&nbsp;дверной проём.</p>
+            <k-glass class="liquid"><button id="xray" aria-pressed="false">Снять панели <svg class="ic"><use href="#plus"/></svg></button></k-glass>
+          </div>
+          <div class="scope" tabindex="0" role="group" aria-label="Осмотреть каркас. Управление стрелками">
+            <img src="assets/media/01-impact.webp" alt="Повреждения кузова" loading="lazy">
+            <img class="inside" src="assets/media/02-structure.webp" alt="Каркас со снятыми панелями" loading="lazy">
+            <div class="lens"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="process" class="assembly" aria-label="Сборка автомобиля">
+      <div class="assembly-pin">
+        <div class="film-box">
+          <canvas width="1600" height="900" aria-label="Покадровая сборка Ferrari"></canvas>
+          <img class="fallback" src="assets/media/03-finish.webp" loading="lazy" alt="Собранный автомобиль">
+        </div>
+        <div class="wrap film-text">
+          <div class="eyebrow"><i></i>Сборка по этапам</div>
+          <div class="chapters" id="chapters"></div>
+          <div class="manual"><svg class="ic"><use href="#arrow"/></svg> Листайте для сборки</div>
+        </div>
+        <div class="wrap track"><span id="chapterNum">01</span><div><i></i></div><span>05</span><a href="#paint">К окраске <svg class="ic"><use href="#arrow"/></svg></a></div>
+      </div>
+    </section>
+    <section id="paint" class="wrap section">
+      <div class="eyebrow"><i></i>Ремонт детали</div>
+      <div class="section-top"><h2>От вмятины до лака</h2></div>
+      <div class="paint-grid">
+        <k-scroll-frame><div class="panel-photo" role="img" aria-label="Вмятина на крыле"></div></k-scroll-frame>
+        <div class="paint-list"></div>
+      </div>
+    </section>
+    <section class="quality section" id="quality">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>02 &nbsp; / &nbsp; Контроль покрытия</div>
+        <div class="section-top"><h2>Смотрим вдоль кузова</h2><p>В отражении ламп видна каждая волна. Если световая полоса ломается, проверяем изгиб панели ещё раз.</p></div>
+        <div class="finish-grid">
+          <figure><img src="assets/media/booth.webp" alt="Отражение ламп на заднем крыле Ferrari" loading="lazy"></figure>
+          <div class="gauge"><small>Проверка зазоров</small><div class="scale" aria-hidden="true"></div>
+            <strong><span>0,1</span> мм</strong><p>Шаг шкалы на&nbsp;схеме. Нужный зазор для каждой пары деталей сверяем с&nbsp;данными производителя.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="compare" aria-label="Сравнить до и после"><div class="compare-pin"><div class="compare-inner wrap">
+      <div class="section-top"><h2>До и после</h2><p id="compareHint">Листайте, чтобы увидеть результат</p></div>
+      <div class="compare-tools">
+        <div class="segment" id="views" role="group" aria-label="Вид автомобиля">
+          <button data-pos="100" aria-pressed="false">До ремонта</button><button data-pos="50" id="centerCompare" aria-pressed="true">Сравнить</button><button data-pos="0" aria-pressed="false">После</button>
+        </div>
+        <div class="segment" id="lights" role="group" aria-label="Имитация освещения"><button aria-pressed="true">Цех</button><button aria-pressed="false">Дневной свет</button></div>
+      </div>
+      <div class="inspector">
+        <div class="compare">
+          <div class="side after"><img src="assets/media/03-finish.webp" alt="Целый кузов"></div>
+          <div class="side before"><img src="assets/media/01-impact.webp" alt="Кузов до ремонта"></div>
+          <div class="divider"><span>‹&nbsp; ›</span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Положение границы между повреждённым и восстановленным кузовом">
+          <span class="tag start">После удара</span><span class="tag end">После ремонта</span>
+        </div>
+      </div>
+      <div class="compare-meta">
+        <div id="detail" role="group" aria-label="Рассмотреть ближе">
+          <button aria-pressed="true" data-focus="50 50 1">Весь кузов</button>
+          <button aria-pressed="false" data-focus="46 62 2">Фара</button>
+          <button aria-pressed="false" data-focus="49 33 2">Стекло</button>
+          <button aria-pressed="false" data-focus="69 46 2">Дверь</button>
+        </div>
+        <span id="mode">Сравнение</span>
+      </div>
+      <div class="compare-progress"><i></i></div>
+      </div></div>
+    </section>
+    <section id="estimate" class="section">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>Предварительная смета</div>
+        <div class="section-top"><h2>Сколько стоит ремонт?</h2><p>Отметьте детали на&nbsp;схеме. Стоимость и&nbsp;сроки примерные, без&nbsp;учёта запчастей.</p></div>
+        <div class="calculator">
+          <div class="map">
+            <div class="diagram">
+              <img src="assets/media/red-plan.webp" loading="lazy" alt="Схема автомобиля сверху, передняя часть вверху">
+              <div id="points"></div>
+            </div>
+            <div class="map-caption"><span>Выбрано деталей <b id="partSum">0</b></span><button id="clear" disabled>Сбросить</button></div><button id="subtotal" hidden></button>
+          </div>
+          <div class="selection">
+            <h3>Детали и работы</h3>
+            <div id="choices"></div>
+            <div class="attachments">
+              <label class="upload"><svg class="ic"><use href="#camera"/></svg>Добавить фото<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple></label>
+              <p>До 5 фото по 10 МБ. Только для вашего просмотра, без отправки и&nbsp;автооценки.</p>
+              <div id="photos"></div><small role="status" id="fileStatus"></small>
+            </div>
+          </div>
+          <div class="print" id="bill">
+            <k-estimate></k-estimate>
+            <button id="copyQuote" hidden><svg class="ic"><use href="#copy"/></svg><span>Скопировать для мастера</span></button>
+            <p id="note">Выберите деталь, чтобы увидеть расчёт.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="booking wrap" id="booking">
+      <div><div class="eyebrow"><i></i>Запись на осмотр</div><h2>Обсудим ремонт?</h2>
+      <p>Позвоните или откройте Telegram. Смету можно скопировать и&nbsp;вставить в&nbsp;сообщение.</p></div>
+      <div class="book-actions">
+        <k-glass bright><a data-telegram target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#plane"/></svg><span>Открыть Telegram</span><svg class="ic"><use href="#diagonal"/></svg></a></k-glass>
+        <k-glass class="liquid"><a data-call><svg class="ic"><use href="#phone"/></svg><span></span><svg class="ic"><use href="#diagonal"/></svg></a></k-glass>
+      </div>
+    </section>
+    <section class="wrap section questions" id="faq">
+      <div><div class="eyebrow"><i></i>Перед ремонтом</div><h2>Вопросы</h2></div>
+      <div id="answers"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span data-brand>KARKAS</span></a>
+      <k-glass bright><a href="#estimate">Рассчитать стоимость <svg class="ic"><use href="#diagonal"/></svg></a></k-glass></div>
+      <div class="word" aria-hidden="true">
+        <svg viewBox="0 0 1200 230"><text x="0" y="207" data-brand textLength="1200" lengthAdjust="spacingAndGlyphs">KARKAS</text></svg>
+      </div>
+      <div class="footer-base">
+        <span>© <span id="year"></span> <span data-brand>KARKAS</span><span data-city></span></span>
+        <button id="holiday" aria-pressed="false"><svg class="ic"><use href="#spark"/></svg><span>Гирлянда 2027</span></button>
+        <a href="#top">Наверх <svg class="ic"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <noscript>Для расчёта стоимости и просмотра сборки включите JavaScript в браузере.</noscript>
+</body>
+</html>

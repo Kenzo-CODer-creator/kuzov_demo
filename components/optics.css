@@ -1,0 +1,16 @@
+﻿k-particles{touch-action:pan-y;position:relative;display:block}
+k-particles canvas{display:block;width:100%;height:100%;pointer-events:none}
+k-particles:not([part="agent"]) canvas{transition:transform .65s var(--k-curve)}
+k-particles[mode="scan"][part="body"] canvas{transform:translateY(-2%) scale(1.05)}
+k-particles[mode="scan"][part="wheel"] canvas{transform:translateY(-1%) rotate(-7deg) scale(1.05)}
+k-particles:not([part="agent"]):after{content:'';position:absolute;pointer-events:none;left:8%;top:12%;height:76%;width:80%;background:linear-gradient(transparent,#f3f5ff8a,transparent) no-repeat left center / 1px 100%;opacity:0}
+k-particles[mode="scan"]:not([part="agent"]):after{animation:light-probe 1.25s var(--k-curve)}
+@keyframes light-probe{0%{opacity:0;transform:translateX(0)}20%,70%{opacity:1}100%{opacity:0;transform:translateX(100%)}}
+k-particles[part="agent"]{aspect-ratio:1;background:black}
+/* Optical edge with two specular highlights. */
+k-glass[bright],.inspection k-glass.liquid{background:linear-gradient(146deg,#141418 1%,#777 7%,#fff 23%,#bbb 42%,#eee 53%,#999 78%,#18181a 96%);padding:1px;box-shadow:0 3px 6px #0001,0 6px 21px -10px #0006;isolation:isolate}
+k-glass[bright]>:is(button,a),.inspection k-glass.liquid>button{color:#121319;background:radial-gradient(90px 42px at var(--beam-x,50%) var(--beam-y,34%),#fff,#fffffff0),linear-gradient(45deg,#d2d2d8,white);box-shadow:inset 1px 3px 7px #0002,inset 0 -3px 5px #0f172330,inset 0 0 1.5px 1.6px #fff;position:relative;overflow:hidden}
+k-glass[bright]>:is(button,a):after,.inspection k-glass.liquid>button:after{content:'';pointer-events:none;position:absolute;inset:0;transform:translateX(-105%);background:linear-gradient(111deg,transparent 28%,#4851630c 41%,#fff9 50%,transparent 65%)}
+k-glass:hover>:is(button,a):after{transition:transform .62s var(--curve,var(--k-curve));transform:translateX(110%)}
+k-glass:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){k-particles[mode="scan"]::after{animation:none!important}k-particles canvas,k-glass:hover>:is(a,button):after{transition:none!important}}
