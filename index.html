@@ -24,9 +24,11 @@
   <script defer src="site.js"></script>
   <script defer src="experience.js"></script>
   <script defer src="workbench.js"></script>
+  <script defer src="intake.js"></script>
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="components/optics.css">
   <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="intake.css">
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -241,7 +243,7 @@
             <div id="choices"></div>
             <div class="attachments">
               <label class="upload"><svg class="ic"><use href="#camera"/></svg>Добавить фото<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple></label>
-              <p>До 5 фото по 10 МБ. Только для вашего просмотра, без отправки и&nbsp;автооценки.</p>
+              <p id="fileHint">До 5 фото по 10 МБ для просмотра. В Telegram приложите снимки отдельно.</p>
               <div id="photos"></div><small role="status" id="fileStatus"></small>
             </div>
           </div>
@@ -253,13 +255,25 @@
         </div>
       </div>
     </section>
-    <section class="booking wrap" id="booking">
-      <div><div class="eyebrow"><i></i>Запись на осмотр</div><h2>Обсудим ремонт?</h2>
-      <p>Позвоните или откройте Telegram. Смету можно скопировать и&nbsp;вставить в&nbsp;сообщение.</p></div>
+    <section class="booking wrap section" id="booking">
+      <div class="intake-intro"><div class="eyebrow"><i></i>Запись на осмотр</div><h2>Обсудим ремонт?</h2>
+      <p>Расскажите, что случилось. Если уже выбрали работы в смете, мы добавим их к заявке.</p>
       <div class="book-actions">
         <k-glass bright><a data-telegram target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#plane"/></svg><span>Открыть Telegram</span><svg class="ic"><use href="#diagonal"/></svg></a></k-glass>
         <k-glass class="liquid"><a data-call><svg class="ic"><use href="#phone"/></svg><span></span><svg class="ic"><use href="#diagonal"/></svg></a></k-glass>
       </div>
+      </div>
+      <form id="intake">
+        <div class="intake-title"><h3>Заявка на осмотр</h3><span>Демо</span></div>
+        <label>Как к вам обращаться?<input required name="name" autocomplete="given-name" maxlength="60" placeholder="Например, Иван"></label>
+        <label>Марка, модель и год<input required name="car" maxlength="100" minlength="2" placeholder="Kia Rio, 2019"></label>
+        <label>Что случилось?<textarea required name="problem" minlength="3" maxlength="800" rows="3" placeholder="Помял дверь, есть царапина до грунта. Удобно в пятницу после 16 часов."></textarea></label>
+        <label>Телефон для связи <small>по желанию</small><input type="tel" name="phone" autocomplete="tel" maxlength="25" placeholder="Или продолжим в Telegram"></label>
+        <a href="#estimate" id="picked">Добавить работы из сметы ↗</a>
+        <label class="accept"><input required type="checkbox" name="consent"><span id="policy"></span></label>
+        <k-glass bright><button id="submitLead" type="submit">Скопировать заявку</button></k-glass>
+        <div id="leadResult" role="status" hidden><strong></strong><textarea hidden readonly aria-label="Текст заявки"></textarea><a target="_blank" rel="noopener noreferrer">Открыть Telegram ↗</a></div>
+      </form>
     </section>
     <section class="wrap section questions" id="faq">
       <div><div class="eyebrow"><i></i>Перед ремонтом</div><h2>Вопросы</h2></div>

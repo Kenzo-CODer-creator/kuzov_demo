@@ -134,6 +134,7 @@
   $('.tip .x').onclick=hideTip
 
   const selected=new Map()
+  window.estimateSelection=()=>Array.from(selected.entries())
   cfg.services.forEach(({title,part,description,jobs},i)=>{
     const card=document.createElement('k-spotlight')
     card.innerHTML='<div class="model-head"><h3>'+title+'</h3><span>/ '+two(i+1)+'</span></div><p>'+description+
@@ -339,6 +340,7 @@
       }
       const node=document.createElement('div'),url=URL.createObjectURL(file)
       node.className='photo'
+        node.attachment=file
       node.innerHTML='<img alt="Фото повреждения"><button aria-label="Убрать фото">'+icon('close')+'</button>'
       const remove=()=>{URL.revokeObjectURL(url);node.remove();ScrollTrigger.refresh()}
       $('button',node).onclick=remove
