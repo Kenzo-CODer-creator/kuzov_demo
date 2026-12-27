@@ -32,6 +32,19 @@
   }
   update()
   mode(false)
+  let mini=null
+  function connectMini(){
+    const app=window.Telegram?.WebApp
+    if(!app || app.platform==='unknown' || new URLSearchParams(location.search).get('app')!=='tg')return
+    mini=app
+    app.ready()
+    app.expand()
+    $('#policy').textContent='Разрешаю передать черновик в чат бота KARKAS. Фото добавлю и подтвержу заявку в Telegram. Для демо использую тестовые данные.'
+    $('#submitLead').textContent='Продолжить в чате'
+    setTimeout(()=>document.querySelector('nav a[href="#booking"]').click(),350)
+  }
+  if(document.readyState==='complete')connectMini()
+  else window.addEventListener('load',connectMini,{once:true})
   if(local)fetch('/api/health',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(info=>{
     if(info?.ok && info.bot===cfg.telegramBot)mode(true)
   }).catch(()=>{})
@@ -78,6 +91,11 @@
       }else{
         const value=['KARKAS/1',pick||'-',name,car,contact,problem].join('\n')
         const url=tg+'?start=site_'+pick
+        if(mini){
+          if(new TextEncoder().encode(value).length>4096)return result('Сократите описание и попробуйте ещё раз.')
+          mini.sendData(value)
+          return
+        }
         try{
           await navigator.clipboard.writeText(value)
           result('Скопировано. Откройте бота, нажмите «Старт» и вставьте текст. Добавьте фото в чате и подтвердите заявку.',url)
@@ -93,7 +111,7 @@
     }finally{
       busy=false
       btn.disabled=false
-      btn.textContent=available?'Отправить заявку':'Скопировать заявку'
+      btn.textContent=mini?'Продолжить в чате':available?'Отправить заявку':'Скопировать заявку'
       window.ScrollTrigger?.refresh()
     }
   }

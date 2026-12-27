@@ -2,6 +2,13 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <script>
+    if(new URLSearchParams(location.search).get('app')==='tg' && location.hash.includes('tgWebAppVersion')){
+      const sdk=document.createElement('script')
+      sdk.src='https://telegram.org/js/telegram-web-app.js?65'
+      document.head.append(sdk)
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060606">
   <title>KARKAS — Кузовной ремонт после ДТП</title>
